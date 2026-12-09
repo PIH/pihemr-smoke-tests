@@ -9,7 +9,9 @@ RUN apt-get install -y unzip software-properties-common curl wget xvfb openjdk-1
 
 RUN wget -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 RUN apt-get install -y /tmp/chrome.deb
-RUN echo $(/usr/bin/google-chrome --version) | cut -d ' ' -f 3 > /tmp/chromeversion
+# chrome-for-testing may not publish a chromedriver for the exact stable patch release: use the
+# latest chromedriver for the installed build (major.minor.build), which is compatible.
+RUN wget -qO /tmp/chromeversion https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_$(/usr/bin/google-chrome --version | cut -d " " -f 3 | cut -d . -f 1-3)
 
 ADD . /smoketests
 
