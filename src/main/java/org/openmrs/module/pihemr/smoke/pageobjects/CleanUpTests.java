@@ -16,7 +16,7 @@ public class CleanUpTests {
 
     public CleanUpTests() {
         try {
-            Class.forName("com.mysql.jdbc.Driver").newInstance();
+            Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
             connection = DriverManager.getConnection(properties.getDatabaseUrl(), properties.getDatabaseUsername(), properties.getDatabasePassword());
         } catch (Exception e) {
             e.printStackTrace();

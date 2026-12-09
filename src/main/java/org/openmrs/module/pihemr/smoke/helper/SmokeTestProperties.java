@@ -55,7 +55,7 @@ public class SmokeTestProperties {
     }
 
     public String getDatabaseDriverClass() {
-        return "com.mysql.jdbc.Driver";
+        return "com.mysql.cj.jdbc.Driver";
     }
 
     private String envOrDefault(String environmentVariable, String defaultValue) {
