@@ -32,6 +32,14 @@ public class BaseDatabaseHandler {
                 DatabaseConfig config = connection.getConfig();
                 config.setProperty(PROPERTY_DATATYPE_FACTORY, new MySqlDataTypeFactory());
                 config.setProperty(PROPERTY_METADATA_HANDLER, new MySqlMetadataHandler());
+
+                // MySQL 8 caches information_schema.tables.AUTO_INCREMENT (for a day by default), so
+                // getNextAutoIncrementFor would return a stale value. 0 reads it fresh. 5.6 has no such
+                // cache or variable, so the error there is expected and ignored.
+                try (java.sql.Statement s = connection.getConnection().createStatement()) {
+                    s.execute("SET SESSION information_schema_stats_expiry = 0");
+                }
+                catch (java.sql.SQLException ignored) {}
             }
             catch (Exception e) {
                 connection = null;
