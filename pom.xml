@@ -208,10 +208,6 @@
             <name>OpenMRS Nexus Repository</name>
             <url>https://openmrs.jfrog.io/artifactory/public</url>
         </repository>
-        <repository>
-            <id>ossrh</id>
-            <url>https://oss.sonatype.org/content/repositories/public</url>
-        </repository>
     </repositories>
 
     <pluginRepositories>
